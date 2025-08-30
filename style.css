@@ -1,0 +1,145 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body{
+  font-family: 'Poppins', sans-serif;
+  background: #f5f5f5;
+}
+.banner{
+  width: 100vw;
+  height: 100vh;
+  background: url(images/FEA\ banner.jpg) no-repeat;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+header{
+  position: absolute;
+  top: 20px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.head{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 500px;
+}
+.links{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  list-style: none;
+  gap: 30px;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+.fea-logo{
+  margin-left: 40px;
+  width: 110px;
+}
+.logo-text{
+  width: 300px;
+}
+.hero{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 70%;
+  margin-top: 20px;
+  padding: 30px;
+}
+.hero-content h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #112D4E;
+}
+
+.hero-content{
+  margin-left: 40px;
+}
+.hero-content p {
+    font-size: 1.5rem;
+    margin-top: 10px;
+    color: #0a2d55;
+}
+.hero-content i {
+    font-size: 2rem;
+    color: #112D4E;
+}
+.Explore{
+  padding: 10px 20px;
+  background: #2B6CB0;;
+  color: white;
+  border: none;
+  text-decoration: none;
+  font-size: 1.2rem;
+  border-radius: 5px;
+  margin-top: 20px;
+  transition: 0.3s;
+}
+.Explore:hover{
+  background: #112D4E;
+  color: white;
+  transform: scale(1.1);
+  cursor: pointer;
+}
+.comp-vedio{
+  margin-top: 50px;
+  margin-right: 90px;
+  height: 85%;
+  width: 40.3%;
+  background-image: url(images/Screenshot\ \(3\).png);
+  background-size: cover;
+  background-position: center;
+}
+
+/* -------------------- */
+/* Tablet (<= 768px)    */
+/* -------------------- */
+@media (max-width: 768px) {
+  
+}
+
+/* -------------------- */
+/* Mobile (<= 480px)    */
+/* -------------------- */
+@media (max-width: 480px) {
+  .fea-logo {
+    width: 80px;
+  }
+  .logo-text {
+    width: 180px;
+  }
+  .links {
+    font-size: 0.9rem;
+    gap: 10px;
+  }
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+  .hero-content i {
+    font-size: 1rem;
+  }
+  .hero-content p {
+    font-size: 0.9rem;
+  }
+  .Explore {
+    font-size: 1rem;
+    padding: 8px 16px;
+  }
+  .comp-vedio {
+    width: 90%;
+    height: 200px;
+  }
+}
