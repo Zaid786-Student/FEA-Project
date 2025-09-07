@@ -25,17 +25,17 @@
     contentOne.style.display = 'block';
   });
 
-  liBtn.forEach((li) => {
-    li.addEventListener('click', (e) => {
-      if (e.target.id === "homePage" ) {
+  // liBtn.forEach((li) => {
+  //   li.addEventListener('click', (e) => {
+  //     if (e.target.id === "homePage" ) {
         
-      } else if (e.target === "contactPage") {
-        aboutSection.style.display = 'flex';
-        head.classList.remove('head');
-        header.style.display = 'none';
-      }
-    })
-  });
+  //     } else if (e.target === "contactPage") {
+  //       aboutSection.style.display = 'flex';
+  //       head.classList.remove('head');
+  //       header.style.display = 'none';
+  //     }
+  //   })
+  // });
 
   navLinks.forEach(link => {
     link.addEventListener('click', () => {
