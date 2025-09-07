@@ -5,76 +5,114 @@
 }
 body{
   font-family: 'Poppins', sans-serif;
-  background: #f5f5f5;
+  background: #f5f6fa;
+  overflow-x: hidden;
 }
-.banner{
+
+/* Navbar Start */
+
+header{
   width: 100vw;
   height: 100vh;
-  background: url(images/FEA\ banner.jpg) no-repeat;
+  background-image: url('images/Tablet.jpg');
   background-size: cover;
   background-position: center;
   display: flex;
-  justify-content: center;
-  align-items: center;
+  flex-direction: column;
+  justify-content: space-between;
   position: relative;
 }
-header{
+.linkup{
+  background-color: #fff;
   position: absolute;
-  top: 20px;
-  left: 0;
   width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding: 2vw 8vw 1.5vw 6vw;
+  z-index: 100;
 }
 .head{
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 500px;
-}
-.links{
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  list-style: none;
-  gap: 30px;
-  font-size: 1.2rem;
-  font-weight: 600;
+  background-color: transparent;
+  box-shadow: 0 5px 8px rgba(0 0 0 0.5);
+  box-shadow: none;
 }
 .fea-logo{
   margin-left: 40px;
-  width: 110px;
+  width: clamp(80px, 15vw, 90px);
 }
 .logo-text{
-  width: 300px;
+  width: clamp(150px, 25vw, 300px);
 }
-.hero{
+.links ul {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
-  width: 100%;
-  height: 70%;
-  margin-top: 20px;
-  padding: 30px;
+  gap: 35px;
 }
+.links ul  li {
+  list-style: none;
+  font-size: 1.4vw;
+  /* color: #112D4E; */
+  cursor: pointer;
+  transition: 0.3s;
+}
+a {
+  text-decoration: none;
+  color: #112D4E;
+  transition: all 0.3s ease;
+}
+.active, .links ul li:hover, a:hover {
+  color: #2B6CB0;
+  text-decoration: underline;
+  font-weight: 600;
+  transform: scale(1.1);
+}
+.menu-icon{
+  display: none;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+}
+#btn{
+  display: none;
+  padding: 10px 20px;
+  background: #f5f5f5;
+  color: #212121;
+  border: none;
+  text-decoration: none;
+  font-size: 1.2rem;
+  border-radius: 40px;
+  margin-top: 20px;
+  transition: 0.3s;
+}
+#btn:hover{
+  background: #112D4E;
+  color: white;
+  transform: scale(1.1);
+  cursor: pointer;
+}
+
+/* Hero Content Start */
+
 .hero-content h1 {
-    font-size: 3.5rem;
+    font-size: 4vw;
     font-weight: 700;
     text-transform: uppercase;
     color: #112D4E;
 }
-
 .hero-content{
-  margin-left: 40px;
+  position: absolute;
+  top: 27%;
+  left: 5%;
 }
 .hero-content p {
-    font-size: 1.5rem;
+    font-size: 2vw;
     margin-top: 10px;
     color: #0a2d55;
 }
 .hero-content i {
-    font-size: 2rem;
+    font-size: 2.8vw;
     color: #112D4E;
 }
 .Explore{
@@ -83,7 +121,7 @@ header{
   color: white;
   border: none;
   text-decoration: none;
-  font-size: 1.2rem;
+  font-size: 2vw;
   border-radius: 5px;
   margin-top: 20px;
   transition: 0.3s;
@@ -94,52 +132,365 @@ header{
   transform: scale(1.1);
   cursor: pointer;
 }
-.comp-vedio{
-  margin-top: 50px;
-  margin-right: 90px;
-  height: 85%;
-  width: 40.3%;
-  background-image: url(images/Screenshot\ \(3\).png);
-  background-size: cover;
-  background-position: center;
-}
 
-/* -------------------- */
-/* Tablet (<= 768px)    */
-/* -------------------- */
+/* Media Query Start For Page One */
+
 @media (max-width: 768px) {
-  
-}
+  .head{
+    margin-top: 20px;
+    width: 100vw;
+    padding: 0;
+  }
+  .menu-icon{
+    display: block;
+    margin-right: 20px;
+  }
+  .fea-logo{
+    margin-left: 40px;
+    width: clamp(60px, 15vw, 140px);
+  }
+  .logo-text{
+    width: clamp(150px, 40vw, 400px);
+  }
+  .hero-content {
+    top: 35%;
+  }
+  .links{
+    position: absolute;
+    width: 100vw;
+    height: 100vh;
+    display: none;
+    background-color: #2B6CB0;
+    top: 0px;
+    z-index: 1000;
+    animation: slideIn 2s forwards;
+    transition: all 4s ease-in-out;
+    border-bottom-right-radius: 50%;
+  }
+  .active, .links ul li:hover, a:hover{
+    color: white;
+  }
+  @keyframes slideIn {
+    
+  } slideIn {
+    from {
+      transform: translateY(-900px);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+  .links ul  {
+    font-weight: 600;
+    margin-top: 100px;
+    flex-direction: column;
+  }
+  .links ul  li {
+    color: white;
+    font-size: 1.5rem;
+  }
 
-/* -------------------- */
-/* Mobile (<= 480px)    */
-/* -------------------- */
+}
 @media (max-width: 480px) {
-  .fea-logo {
-    width: 80px;
-  }
-  .logo-text {
-    width: 180px;
-  }
-  .links {
-    font-size: 0.9rem;
-    gap: 10px;
-  }
   .hero-content h1 {
-    font-size: 2rem;
+      font-size: 7vw;
   }
-  .hero-content i {
-    font-size: 1rem;
+  .hero-content{
+    top: 25%;
+    left: 17%;
+    text-align: center;
   }
   .hero-content p {
-    font-size: 0.9rem;
+      font-size: 4vw;
   }
-  .Explore {
-    font-size: 1rem;
-    padding: 8px 16px;
+  .hero-content i {
+      font-size: 5vw;
   }
-  .comp-vedio {
-    width: 90%;
-    height: 200px;
+  .Explore{
+    font-size: 3vw;
+    padding: 15px 30px;
   }
+  header{
+    background-image: url('images/Desktop.jpg');
+  }
+}
+
+/* About Page Start */
+
+.About-Section{
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  display: none;
+}
+.line{
+  width: 50%;
+  height: 4px;
+  background-color: #2B6CB0;
+  margin-top: 30px;
+  border-radius: 2px;
+}
+.about-img{
+  width: 100vw;
+  height: 90vh;
+  background-image: url(images/learning.jpg);
+  background-size: cover;
+  background-position: center;
+  margin-top: 5px;
+}
+.overlay{
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+}
+.about-content h2{
+  font-size: 3vw;
+  color: #112D4E;
+  font-weight: 700;
+}
+.about-content{
+  width: 75vw;
+  text-align: flex-start;
+  margin-top: 20px;
+}
+.about-content p{
+  font-size: 0.9rem;
+  color: #595e64;
+  margin-top: 10px;
+  line-height: 1.6;
+}
+.underline{
+  text-decoration: underline;
+}
+/* ABOUT SECTION FOOTER */
+
+.foot-card{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 50px;
+  margin-top: 40px;
+  margin-bottom: 40px;
+  padding: auto;
+}
+.footcard{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 10px;
+}
+.foot-line{
+  width: 30%;
+}
+
+/* RESOURCE SECTION STARTS HERE */
+
+.resouceSection{
+  height: 100%;
+  width: 100vw;
+  background-color: #145DA1;
+  display: flex;
+  justify-content: flex-start;
+  flex-direction: column;
+  align-items: center;
+  color: #fff;
+  display: none;
+}
+#resouceHeading{
+  margin-top: 120px;
+}
+.resouceSection h1{
+  font-size: 3vw;
+  font-weight: 700;
+}
+.card-container{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  padding: 30px 60px 60px 60px;
+}
+/* Card Styling */
+.card {
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+  color: #504f4f;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.card img {
+  width: 50%;
+  border-radius: 8px;
+  margin-left: 20%;
+}
+.card:hover {
+  transform: translateY(-5px);
+}
+.card h3 {
+  color: #145DA1;
+  cursor: pointer;
+}
+.card h3:hover{
+  text-decoration: underline;
+}
+#curriculam{
+  width: 100%;
+  margin-left: 0;
+}
+#trainingPhotos{
+  width: 100%;
+  margin-left: 0;
+}
+@media (min-width: 600px) {
+  .card-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+}
+@media (min-width: 900px) {
+  .card-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* CONTACT PAGE STARTS HERE */
+
+.contactSection{
+  width: 100vw;
+  height: 100%;
+  background-color: #145DA1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  display: none;
+}
+.contactSection h1{
+  color: white;
+  font-size: 3vw;
+  margin-top: 130px;
+  font-weight: 700;
+}
+.contactSection p{
+  margin-bottom: 50px;
+}
+.contact-card p {
+  margin: 0;
+}
+.contact-card-container{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  padding: 30px 60px 60px 60px;
+}
+/* Card Styling */
+.contact-card-1 {
+  background: #fff;
+  padding: 30px;
+  color: #504f4f;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  justify-content: space-between;
+  border: 5px solid #145DA1;
+}
+.contact-card-1 i {
+  margin-bottom: 50px;
+  font-size: 2rem;
+}
+.contact-card{
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+  border: 6px solid white;
+  border-radius: 12px;
+}
+.contact-card:hover {
+  transform: translateY(-5px);
+} 
+.contact-card-1 a {
+  color: #145DA1;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+.contact-card-1 a:hover {
+  color: #2B6CB0;
+  text-decoration: underline;
+  font-weight: 700;
+}
+@media (min-width: 600px) {
+  .contact-card-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+}
+@media (min-width: 900px) {
+  .contact-card-container {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+/* CONTATCT FOOTER STARTS HERE */
+
+.site-footer {
+  color: #f5f5f5;
+  padding: 40px 20px 20px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 30px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-about h3 {
+  margin-bottom: 10px;
+  font-size: 1.5rem;
+}
+
+.footer-about p {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+.footer-bottom{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-social {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+}
+
+.footer-social h4 {
+  font-size: 1.2rem;
+}
+
+.social-links a {
+  color: #f5f5f5;
+  font-size: 1.4rem;
+  margin-right: 15px;
+  transition: color 0.3s;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+.footer-bottom p {
+  margin: 10px 0;
 }
